@@ -1,0 +1,17 @@
+Decorative artwork used by the invitation.
+All images are public domain (CC0) from the rawpixel public-domain collection,
+found through Openverse. Checkerboard backgrounds were removed and ornaments were
+recoloured for this site.
+
+rose-crimson.webp  CC0  "Red rose png flower sticker"  https://www.rawpixel.com/image/6494180/png-flower-sticker
+rose-red-buds.webp  CC0  "Garden rose png sticker vintage"  https://www.rawpixel.com/image/6272240/png-flowers-sticker
+rose-blush.webp  CC0  "Cabbage rose png sticker illustration"  https://www.rawpixel.com/image/6713467/png-flower-sticker
+bouquet-corner.webp  CC0  "Floral corner png sticker, decorative"  https://www.rawpixel.com/image/6536121/png-flower-sticker
+camellia-red.webp  CC0  "Red camellia png flower sticker"  https://www.rawpixel.com/image/6494336/png-flower-sticker
+coneflower-rust.webp  CC0  "Coneflower png sticker, flower vintage"  https://www.rawpixel.com/image/6333067/png-plant-flowers-sticker
+azalea-amber.webp  CC0  "Rhododendron flower png sticker, vintage"  https://www.rawpixel.com/image/6676767/png-flower-sticker
+frame.webp  CC0  "Floral flourish png frame, vintage"  https://www.rawpixel.com/image/6327103/png-frame-sticker
+scroll.webp  CC0  "Baroque ornament png sticker illustration"  https://www.rawpixel.com/image/6820692/png-sticker-vintage
+crest.webp  CC0  "Baroque ornament png sticker illustration"  https://www.rawpixel.com/image/6820672/png-sticker-vintage
+flourish.webp  CC0  "PNG Flourish ornament clipart, transparent"  https://www.rawpixel.com/image/8808203/png-pattern-vintage
+divider.webp  CC0  "Flourish ornament png sticker, divider"  https://www.rawpixel.com/image/6673653/png-sticker-public-domain

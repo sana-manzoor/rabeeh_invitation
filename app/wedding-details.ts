@@ -13,25 +13,54 @@ export const WEDDING = {
   firstName: "Rabeeh",
   secondName: "Sana",
 
+  /** Parents' line shown in small letters under each name on the first page */
+  firstParents: "S/O Mr Rufaid & Mrs Raseena Rufaid",
+  secondParents: "D/O Mr Manzoor Khalid & Mrs Sumina Manzoor",
+
   weekday: "Monday",
   day: "18",
   month: "January",
   year: "2027",
   /** Small date shown when the card first opens */
   shortDate: "18 · 01 · 2027",
-  time: "at 11 o'clock in the morning",
+
+  /** Name of the event, shown above the date card and on the venue page */
+  eventName: "Wedding Ceremony",
+
+  /** Start and end time, shown under the date card */
+  startTime: "11:30",
+  startPeriod: "AM",
+  endTime: "3:00",
+  endPeriod: "PM",
 
   /**
-   * Only used by the countdown timer: "YYYY-MM-DDTHH:MM:SS" (local time).
-   * Keep it in step with the time above (11 am = T11:00:00).
+   * Used by the countdown timer and "Add to Calendar":
+   * "YYYY-MM-DDTHH:MM:SS" (local time). Keep these in step with the times above.
    */
-  startsAt: "2027-01-18T11:00:00",
+  startsAt: "2027-01-18T11:30:00",
+  endsAt: "2027-01-18T15:00:00",
+  timeZone: "Asia/Kolkata",
 
   venue: "Cacatte Convention Centre",
+  /** Short place name shown under the date card */
+  place: "Mahe, Puducherry",
   address: "Near Mahe Boathouse, Boulevard Road, Manjakkal Mahe, Puducherry",
-  rsvpBy: "20th November 2026",
 
-  /** Optional links. Leave empty ("") to hide the button. */
-  rsvpLink: "",
+  /** Who signs the closing page, under "With love" */
+  signedBy: "Family & Friends",
+
+  /**
+   * Optional Google Maps link for "Get Directions".
+   * Leave empty ("") to search Maps for the venue name and address instead.
+   */
   mapLink: "",
+
+  /**
+   * Nasheed that starts playing when the envelope is opened.
+   * Put the audio file in public/audio/ and give its path here
+   * (MP3 works on every phone). Leave empty ("") for no music.
+   */
+  music: "/audio/nasheed.mp3",
+  /** Music loudness, from 0 (silent) to 1 (full) */
+  musicVolume: 0.6,
 };
