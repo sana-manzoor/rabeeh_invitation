@@ -530,40 +530,40 @@ function Pages({ onReplay }: { onReplay: () => void }) {
           <p className={cx(styles.arabic, styles.r)} style={d(0.25)} lang="ar" dir="rtl">
             بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </p>
-          <p className={cx(styles.caps, styles.capsSmall, styles.r)} style={d(0.4)}>
-            In the name of Allah,
-            <br />
-            the Most Gracious, the Most Merciful
-          </p>
 
-          <p className={cx(styles.caps, styles.intro, styles.r)} style={d(0.6)}>
+          <p className={cx(styles.caps, styles.intro, styles.r)} style={d(0.45)}>
             Together with their families
           </p>
           <h1
             className={styles.names}
             aria-label={`${WEDDING.firstName} and ${WEDDING.secondName}`}
           >
-            <span className={cx(styles.nameBlock, styles.r)} style={d(0.75)}>
-              {WEDDING.firstName}
+            <span className={cx(styles.nameBlock, styles.r)} style={d(0.6)}>
+              <span className={styles.nameText}>{WEDDING.firstName}</span>
               <span className={styles.parents}>{WEDDING.firstParents}</span>
             </span>
-            <span className={cx(styles.amp, styles.r)} style={d(0.95)}>
+            <span className={cx(styles.amp, styles.r)} style={d(0.8)}>
               &amp;
             </span>
-            <span className={cx(styles.nameBlock, styles.r)} style={d(1.1)}>
-              {WEDDING.secondName}
+            <span className={cx(styles.nameBlock, styles.r)} style={d(0.95)}>
+              <span className={styles.nameText}>{WEDDING.secondName}</span>
               <span className={styles.parents}>{WEDDING.secondParents}</span>
             </span>
           </h1>
-          <p className={cx(styles.lead, styles.r)} style={d(1.3)}>
+          <p className={cx(styles.nikkah, styles.r)} style={d(1.1)}>
+            {WEDDING.nikkah}
+          </p>
+
+          <p className={cx(styles.lead, styles.r)} style={d(1.25)}>
             request the honour of your presence
             <br />
             as they begin their forever together
           </p>
-          <Art name="divider" className={cx(styles.dividerArt, styles.r)} style={d(1.45)} sizes="200px" />
-          <p className={cx(styles.dateStrip, styles.r)} style={d(1.55)}>
+          <Art name="divider" className={cx(styles.dividerArt, styles.r)} style={d(1.4)} sizes="200px" />
+          <p className={cx(styles.dateStrip, styles.r)} style={d(1.5)}>
             {WEDDING.shortDate}
           </p>
+          <DownloadButton style={d(1.65)} />
         </Page>
 
         {/* 2 · Event, date & time */}
@@ -724,6 +724,107 @@ function ordinal(day: string) {
   const n = Number(day);
   if (n % 100 >= 11 && n % 100 <= 13) return "th";
   return ["th", "st", "nd", "rd"][n % 10] ?? "th";
+}
+
+/* ------------------------------------------------------------------ */
+/*  Save the first page as a PNG                                       */
+/* ------------------------------------------------------------------ */
+const toDataUrl = (url: string) =>
+  fetch(url)
+    .then((r) => r.blob())
+    .then(
+      (b) =>
+        new Promise<string>((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(fr.result as string);
+          fr.onerror = reject;
+          fr.readAsDataURL(b);
+        }),
+    );
+
+function DownloadButton({ style }: { style?: CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const save = async () => {
+    const page = ref.current?.closest("section");
+    if (!page || busy) return;
+    setBusy(true);
+    setFailed(false);
+
+    // The renderer can't load the frame's border-image by URL, so hand it a data URL.
+    const frame = page.querySelector<HTMLElement>(`.${styles.frame}`);
+    try {
+      const { toBlob, getFontEmbedCSS } = await import("html-to-image");
+      if (frame) {
+        frame.style.borderImageSource = `url("${await toDataUrl("/images/invite/frame.webp")}")`;
+      }
+      const options = {
+        pixelRatio: 3,
+        cacheBust: false,
+        // Next's resized images differ only by query string; without this every
+        // image is cached as the first one fetched.
+        includeQueryParams: true,
+        // Ask for WebP like the browser does; otherwise Next's image optimizer
+        // falls back to JPEG, which loses transparency (black boxes).
+        fetchRequestInit: { headers: { Accept: "image/avif,image/webp,image/png,*/*" } },
+        backgroundColor: "#efe6d6",
+        fontEmbedCSS: await getFontEmbedCSS(page),
+        // leave this button out of the picture
+        filter: (n: HTMLElement) => !(n instanceof HTMLElement && "noCapture" in n.dataset),
+      };
+      // Safari often drops images on the first pass, so render twice.
+      await toBlob(page, options);
+      const blob = await toBlob(page, options);
+      if (!blob) throw new Error("empty image");
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${WEDDING.firstName}-${WEDDING.secondName}-invitation.png`
+        .toLowerCase()
+        .replace(/\s+/g, "-");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch {
+      setFailed(true);
+    } finally {
+      if (frame) frame.style.borderImageSource = "";
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div ref={ref} className={styles.r} style={style} data-no-capture>
+      <button
+        type="button"
+        className={styles.save}
+        onClick={save}
+        disabled={busy}
+        aria-live="polite"
+      >
+        <DownloadIcon />
+        {busy ? "Preparing…" : failed ? "Try Again" : "Save Invitation"}
+      </button>
+    </div>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 function CalendarIcon() {

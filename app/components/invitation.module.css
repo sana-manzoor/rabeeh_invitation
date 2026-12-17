@@ -12,9 +12,9 @@
   --line: rgba(104, 90, 80, 0.45);
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* fine paper fibre */
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0 0.24 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27220%27 height=%27220%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0 0.24 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");
   /* soft mottling of old paper */
-  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.48 0 0 0 0 0.34 0 0 0 .34 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27600%27 height=%27600%27%3E%3Cfilter id=%27m%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.012%27 numOctaves=%274%27 seed=%277%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0.6 0 0 0 0 0.48 0 0 0 0 0.34 0 0 0 .34 -.1%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23m)%27/%3E%3C/svg%3E");
 
   position: relative;
   min-height: 100svh;
@@ -225,15 +225,20 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: var(--font-script), cursive;
-  font-size: 5.6cqh;
+  /* same script as the names on the first page */
+  font-family: var(--font-names), var(--font-script), cursive;
+  font-size: 5.8cqh;
   line-height: 1.05;
   color: var(--burgundy);
+  text-shadow: 0 2px 6px rgba(122, 31, 43, 0.2);
 }
 
 .cardAmp {
-  font-size: 0.55em;
+  font-family: var(--font-script), cursive;
+  font-size: 0.5em;
   line-height: 1.2;
+  color: #a8782a;
+  text-shadow: none;
 }
 
 .cardDate {
@@ -721,9 +726,29 @@
   opacity: 0.9;
 }
 
+/* "Together with their families": always one line, shrinks on narrow phones */
 .intro {
-  margin-top: clamp(18px, 4vw, 26px);
-  max-width: 24ch;
+  margin-top: clamp(14px, 3.5vw, 22px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(10px, 3vw, 14px);
+  letter-spacing: 0.1em;
+  padding-left: 0.1em;
+}
+
+/* Nikkah line under the bride's parents */
+.nikkah {
+  margin: clamp(14px, 3.5vw, 20px) 0 0;
+  padding: 6px 14px;
+  border-top: 1px solid rgba(120, 90, 60, 0.35);
+  border-bottom: 1px solid rgba(120, 90, 60, 0.35);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 3.9vw, 17px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--burgundy);
 }
 
 .names {
@@ -733,15 +758,54 @@
   margin: 4px 0 0;
   font-family: var(--font-script), cursive;
   font-weight: 400;
-  font-size: clamp(50px, 14vw, 72px);
+  font-size: clamp(60px, 17vw, 92px);
   line-height: 1.1;
   color: var(--burgundy);
-  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.5);
+}
+
+/* The couple's names: deep burgundy ink with a slow gold shimmer and a soft glow */
+.nameText {
+  display: inline-block;
+  font-family: var(--font-names), var(--font-script), cursive;
+  /* room for the script swashes, which would otherwise be clipped */
+  padding: 0.08em 0.3em 0.12em;
+  margin: -0.08em -0.3em -0.12em;
+  background: linear-gradient(
+    105deg,
+    var(--burgundy-deep) 0%,
+    var(--burgundy) 30%,
+    #b8862f 44%,
+    #f3d58a 50%,
+    #b8862f 56%,
+    var(--burgundy) 70%,
+    var(--burgundy-deep) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 250, 240, 0.7))
+    drop-shadow(0 4px 10px rgba(122, 31, 43, 0.28));
+  animation: nameShimmer 6s ease-in-out 1.6s infinite;
+}
+
+@keyframes nameShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: 0% 0;
+  }
 }
 
 .amp {
-  margin: -0.12em 0;
-  font-size: 0.5em;
+  margin: -0.05em 0;
+  font-size: 0.45em;
+  color: #a8782a;
+  text-shadow: 0 1px 0 rgba(255, 250, 240, 0.6);
 }
 
 .nameBlock {
@@ -1001,6 +1065,17 @@
   transition: background 0.3s ease;
 }
 
+button.btn {
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.btn:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
 .btn:hover,
 .btn:focus-visible {
   background: var(--burgundy-deep);
@@ -1027,6 +1102,49 @@
 .btnGhost:focus-visible {
   background: var(--burgundy);
   color: #f6ecdc;
+}
+
+/* quiet "Save invitation" link under the date on the first page */
+.save {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 14px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.55;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.save svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.save:hover,
+.save:focus-visible {
+  opacity: 1;
+  color: var(--burgundy);
+}
+
+.save:focus-visible {
+  outline: 1px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+.save:disabled {
+  cursor: progress;
 }
 
 /* ---- countdown ---- */

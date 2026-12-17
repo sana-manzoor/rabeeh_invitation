@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Aref_Ruqaa, Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import { Aref_Ruqaa, Cormorant_Garamond, Great_Vibes, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -11,6 +11,13 @@ const serif = Cormorant_Garamond({
 
 const script = Pinyon_Script({
   variable: "--font-script",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+/* Bolder script for the couple's names on the first page */
+const names = Great_Vibes({
+  variable: "--font-names",
   subsets: ["latin"],
   weight: "400",
 });
@@ -35,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${script.variable} ${arabic.variable} h-full antialiased`}
+      className={`${serif.variable} ${script.variable} ${names.variable} ${arabic.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

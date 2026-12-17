@@ -17,6 +17,9 @@ export const WEDDING = {
   firstParents: "S/O Mr Rufaid & Mrs Raseena Rufaid",
   secondParents: "D/O Mr Manzoor Khalid & Mrs Sumina Manzoor",
 
+  /** Nikkah line shown on the first page, under the parents' names */
+  nikkah: "Nikkah on the same day at 11:30 AM",
+
   weekday: "Monday",
   day: "18",
   month: "January",
